@@ -1,0 +1,27 @@
+<div class="container">
+  <div class="form-container">
+    <div class="title">Login</div>
+    <form [formGroup]="loginForm" action="">
+      <mat-form-field appearance="outline">
+        <mat-label>Enter you email</mat-label>
+        <input type="email" matInput formControlName="email" />
+        <mat-error *ngIf="loginForm.controls.email">
+        {{loginForm.controls.email.hasError('required')?'Email is Required':'Please enter valid email'}}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Enter you password</mat-label>
+        <input type="password" matInput formControlName="password" />
+        <mat-error *ngIf="loginForm.controls.password">
+        {{loginForm.controls.password.hasError('required')?'Password is Required':'Password should be at least 8 characters'}}
+        </mat-error>
+      </mat-form-field>
+    </form>
+    {{ loginForm.value | json }}
+    <div class="buttons-container">
+      <button mat-raised-button class="login-button" [disabled]="loginForm.invalid" (click)="login()">Login</button>
+      <p>OR</p>
+      <button mat-button routerLink="/create-account">Create Account</button>
+    </div>
+  </div>
+</div>
